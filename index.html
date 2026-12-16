@@ -302,4 +302,348 @@
       align-items: center;
       justify-content: center;
       border: 1px dashed rgba(245, 158, 11, 0.55);
-      background
+      background:
+        repeating-linear-gradient(
+          -45deg,
+          rgba(255, 255, 255, 0.015),
+          rgba(255, 255, 255, 0.015) 10px,
+          rgba(0, 0, 0, 0.22) 10px,
+          rgba(0, 0, 0, 0.22) 20px
+        );
+      cursor: default;
+    }
+
+    .wip-tile span {
+      color: var(--accent);
+      font-size: 0.92rem;
+      font-weight: 500;
+      letter-spacing: 0.02em;
+    }
+
+    /* Roadmapa */
+    .phase-badge {
+      display: inline-block;
+      font-size: 0.7rem;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      padding: 4px 8px;
+      border-radius: 2px;
+      margin-bottom: 14px;
+    }
+
+    .phase-active {
+      background: var(--accent);
+      color: #111;
+    }
+
+    .phase-muted {
+      background: rgba(255, 255, 255, 0.08);
+      color: var(--text-muted);
+    }
+
+    .card ul {
+      list-style: none;
+      margin-top: 12px;
+    }
+
+    .card li {
+      position: relative;
+      padding-left: 16px;
+      color: var(--text-muted);
+      font-size: 0.92rem;
+      margin-bottom: 8px;
+    }
+
+    .card li::before {
+      content: "•";
+      position: absolute;
+      left: 0;
+      color: var(--accent);
+    }
+
+    /* Footer */
+    footer {
+      padding: 36px 24px;
+      background: var(--bg-main);
+    }
+
+    .footer-inner {
+      max-width: 1200px;
+      margin: 0 auto;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 24px;
+      font-size: 0.88rem;
+      color: var(--text-muted);
+    }
+
+    .footer-title {
+      color: var(--text-main);
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      margin-bottom: 6px;
+    }
+
+    .steam-pill {
+      display: inline-block;
+      margin-top: 12px;
+      padding: 6px 12px;
+      border: 1px solid var(--border);
+      background: var(--bg-card);
+      border-radius: 3px;
+      font-size: 0.82rem;
+      color: var(--text-muted);
+    }
+
+    .footer-right {
+      text-align: right;
+    }
+
+    .footer-right a {
+      color: var(--accent);
+      text-decoration: none;
+    }
+
+    /* Lightbox */
+    .lightbox {
+      position: fixed;
+      inset: 0;
+      z-index: 50;
+      background: rgba(0, 0, 0, 0.88);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 24px;
+    }
+
+    .lightbox.open {
+      display: flex;
+    }
+
+    .lightbox img {
+      max-width: 92vw;
+      max-height: 86vh;
+      border: 1px solid var(--border);
+    }
+
+    .lightbox-close {
+      position: fixed;
+      top: 18px;
+      right: 22px;
+      background: var(--bg-card);
+      color: var(--text-main);
+      border: 1px solid var(--border);
+      padding: 8px 14px;
+      cursor: pointer;
+      font-size: 0.9rem;
+    }
+
+    @media (max-width: 860px) {
+      .grid-3,
+      .meta-strip,
+      .gallery-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .wip-tile {
+        grid-column: auto;
+      }
+
+      nav {
+        gap: 14px;
+      }
+
+      .footer-right {
+        text-align: left;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="nav-inner">
+      <a href="#top" class="brand">
+        <span class="brand-badge">FH:A</span>
+        <span>FACTORY HORIZON: AWAKENING</span>
+      </a>
+      <nav>
+        <a href="#mechaniky">Mechaniky</a>
+        <a href="#galerie">Galerie</a>
+        <a href="#roadmapa">Roadmapa</a>
+        <button type="button" class="lang-btn" id="langToggle" aria-label="Přepnout jazyk">EN</button>
+      </nav>
+    </div>
+  </header>
+
+  <main id="top">
+    <section class="hero">
+      <div class="hero-inner">
+        <div class="tag">■ VE VÝVOJI · GODOT 4 · 2D PIXEL ART</div>
+        <p class="hero-copy">
+          Probuď se na neprozkoumané planetě bohaté na povrchová ložiska surovin.
+          Vykopej první kusy železné rudy, postav těžební věže a vybuduj
+          automatizovanou průmyslovou síť tváří v tvář hmyzím hrozbám.
+        </p>
+        <div class="hero-actions">
+          <a href="#roadmapa" class="btn-primary">+ SLEDOVAT VÝVOJ / NOVINKY</a>
+          <a href="#galerie" class="btn-secondary">ZOBRAZIT GALERII →</a>
+        </div>
+        <div class="meta-strip">
+          <div>
+            <div class="meta-label">ENGINE</div>
+            <div class="meta-value">Godot 4.x (2D)</div>
+          </div>
+          <div>
+            <div class="meta-label">VIZUÁL</div>
+            <div class="meta-value accent">Ostrý Pixel-Art</div>
+          </div>
+          <div>
+            <div class="meta-label">ZAMĚŘENÍ</div>
+            <div class="meta-value">Těžba, Továrny &amp; Hrozby</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="mechaniky">
+      <div class="container">
+        <div class="eyebrow">ZÁKLADNÍ PILÍŘE PROJEKTU</div>
+        <h2>Co utváří svět hry</h2>
+        <div class="grid-3">
+          <article class="card">
+            <h3>Průmysl od nuly</h3>
+            <p>
+              Začínáš ruční těžbou a postupně buduješ těžební stanice, dopravníky
+              a zpracovatelské linky v drsném cizím prostředí.
+            </p>
+          </article>
+          <article class="card">
+            <h3>Nový mimozemský druh – The Veyr</h3>
+            <p>
+              Rozrůstající se továrny přitahují nebezpečné tvory druhu Veyr, které
+              chrání chitinový krunýř.
+            </p>
+          </article>
+          <article class="card">
+            <h3>Čistý 2D pixel-art v Godotu</h3>
+            <p>
+              Vše vzniká v enginu Godot 4 s důrazem na ostrý pixel-art, přehledné
+              ovládání a postupné rozšiřování herních systémů.
+            </p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="galerie">
+      <div class="container">
+        <div class="eyebrow">VIZUÁLY &amp; ROZPRACOVANÝ STAV</div>
+        <h2>Galerie</h2>
+        <div class="gallery-grid">
+          <div class="gallery-item" data-src="screen-01-mining-laser.png">
+            <img src="screen-01-mining-laser.png" alt="Gameplay 1" />
+          </div>
+          <div class="gallery-item" data-src="screen-02-iron-node.png">
+            <img src="screen-02-iron-node.png" alt="Gameplay 2" />
+          </div>
+          <div class="gallery-item" data-src="screen-03-terrain-nodes.png">
+            <img src="screen-03-terrain-nodes.png" alt="Gameplay 3" />
+          </div>
+          <div class="gallery-item" data-src="screen-04-copper-shore.png">
+            <img src="screen-04-copper-shore.png" alt="Gameplay 4" />
+          </div>
+          <div class="gallery-item wip-tile">
+            <span>More Content Work in Progress</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="roadmapa">
+      <div class="container">
+        <div class="eyebrow">POSTUP VÝVOJE</div>
+        <h2>Roadmapa</h2>
+        <div class="grid-3">
+          <article class="card">
+            <span class="phase-badge phase-active">PROBÍHÁ</span>
+            <h3>Fáze 1 — Základy a vizuální identita</h3>
+            <ul>
+              <li>Testování postav, terénu a atmosféry v Godot 4</li>
+              <li>Návrh hybridních nepřátel a průmyslového stylu</li>
+              <li>Příprava prezentačního webu a galerie</li>
+            </ul>
+          </article>
+          <article class="card">
+            <span class="phase-badge phase-muted">DALŠÍ KROK</span>
+            <h3>Fáze 2 — Těžba a první stroje</h3>
+            <ul>
+              <li>Sběr a zpracování základních surovin</li>
+              <li>První automatizované těžební a výrobní prvky</li>
+              <li>Testování pohybu, střelby a obrany</li>
+            </ul>
+          </article>
+          <article class="card">
+            <span class="phase-badge phase-muted">POZDĚJI</span>
+            <h3>Fáze 3 — Rozšíření a hratelný prototyp</h3>
+            <ul>
+              <li>Větší vlny hybridních nepřátel a obranné prvky</li>
+              <li>Ladění balancu, zvuků a rozhraní</li>
+              <li>Příprava budoucí stránky obchodu</li>
+            </ul>
+          </article>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="footer-inner">
+      <div>
+        <div class="footer-title">FACTORY HORIZON: AWAKENING</div>
+        <div>Nezávislý herní projekt ve vývoji (Godot 4).</div>
+        <div class="steam-pill">Steam: Not Yet Listed (In Development)</div>
+      </div>
+      <div class="footer-right">
+        <div>Kontakt: <a href="mailto:marek.musil15@gmail.com">marek.musil15@gmail.com</a></div>
+        <div>© 2026 Factory Horizon: Awakening</div>
+      </div>
+    </div>
+  </footer>
+
+  <div class="lightbox" id="lightbox" aria-hidden="true">
+    <button type="button" class="lightbox-close" id="lightboxClose">Zavřít (Esc)</button>
+    <img id="lightboxImg" src="" alt="Náhled obrázku" />
+  </div>
+
+  <script>
+    const lightbox = document.getElementById("lightbox");
+    const lightboxImg = document.getElementById("lightboxImg");
+    const lightboxClose = document.getElementById("lightboxClose");
+
+    document.querySelectorAll(".gallery-item[data-src]").forEach((item) => {
+      item.addEventListener("click", () => {
+        lightboxImg.src = item.dataset.src;
+        lightbox.classList.add("open");
+        lightbox.setAttribute("aria-hidden", "false");
+      });
+    });
+
+    function closeLightbox() {
+      lightbox.classList.remove("open");
+      lightbox.setAttribute("aria-hidden", "true");
+      lightboxImg.src = "";
+    }
+
+    lightboxClose.addEventListener("click", closeLightbox);
+    lightbox.addEventListener("click", (e) => {
+      if (e.target === lightbox) closeLightbox();
+    });
+    document.addEventListener("keydown", (e) => {
+      if (e.key === "Escape") closeLightbox();
+    });
+  </script>
+</body>
+</html>
